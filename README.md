@@ -54,3 +54,56 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
     "require_canonical_link": true
   }
 }
+```
+> **Note:** Leave `approved_at` as the submission date and `pr_number` as `0`. Maintainers will update those values when merging your pull request.
+ 
+## Field Reference
+
+| Field | Description |
+| --- | --- |
+| `id` | Unique lowercase slug for the publication. |
+| `name` | Public display name shown in the app. |
+| `website_url` | Homepage URL of the publication (`https://`). |
+| `feed_url` | Direct URL to the RSS 2.0 or Atom XML feed (`https://`). |
+| `feed_type` | Either `rss2` or `atom`. |
+| `status` | `active`, `paused`, or `deprecated`. |
+| `categories` | One or more values from the approved category list below. |
+| `language` | ISO 639-1 two-letter language code (e.g., `en`). |
+| `country` | ISO 3166-1 alpha-2 country code (e.g., `PK`, `US`). |
+| `submission.submitted_by` | GitHub username or organization handle of the submitter. |
+| `ingestion.poll_interval_minutes` | Suggested polling frequency in minutes. |
+| `ingestion.max_items_per_fetch` | Maximum articles pulled per sync cycle. |
+| `ingestion.allow_full_text_scrape` | Set to `false` to display feed excerpts only. |
+| `ingestion.require_canonical_link` | Set to `true` to link readers back to the original article. |
+
+## Approved Categories
+
+Use only values from this list in the `categories` array:
+
+* Astronomy
+* Biology
+* Biotechnology
+* Chemistry
+* Earth Science
+* Ecology
+* Environmental Science
+* General Science
+* Genetics
+* Health
+* Marine Science
+* Mathematics
+* Medicine
+* Physics
+* Psychology
+* Space Science
+* Technology
+* Urban Studies
+
+## Updating or Removing a Feed
+
+* **To change a URL or metadata:** Open a pull request updating your existing entry in `feeds.json`.
+* **To pause or retire a feed:** Open a pull request changing `status` to `paused` or `deprecated`. Avoid deleting entries directly so the repository retains its audit history.
+
+## Privacy Policy for Contributors
+
+Everything committed to this repository is public and indexed. Do not commit personal email addresses, phone numbers, API keys, or private publisher notes. If you need to share a verification or takedown contact privately, reach out via the contact details listed on our main website.
