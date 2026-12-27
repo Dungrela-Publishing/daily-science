@@ -1,4 +1,4 @@
-# Science News RSS Feed Registry
+# Daily Science News App RSS Feed Registry
 
 This repository stores the public `feeds.json` manifest used by our science news app to discover and display articles from approved publishers. Maintaining this list on GitHub keeps the approval process transparent and gives every publisher a verifiable pull request history.
 
