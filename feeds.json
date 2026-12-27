@@ -37,8 +37,8 @@
       "name": "Example Observatory Dispatch",
       "website_url": "https://observatory.example.org/",
       "logo_url": "https://observatory.example.org/logo.png",
-      "feed_url": "https://observatory.example.org/rss.xml",
-      "feed_type": "atom",
+      "feed_url": "https://feeds.feedburner.com/observatory-dispatch/rss",
+      "feed_type": "rss2",
       "status": "active",
       "categories": [
         "Astronomy",
