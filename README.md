@@ -31,8 +31,8 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
 {
   "id": "example-observatory",
   "name": "Example Observatory Dispatch",
-  "website_url": "[https://observatory.example.org/](https://observatory.example.org/)",
-  "feed_url": "[https://observatory.example.org/rss.xml](https://observatory.example.org/rss.xml)",
+  "website_url": "https://observatory.example.org/",
+  "feed_url": "https://observatory.example.org/rss.xml",
   "feed_type": "atom",
   "status": "active",
   "categories": [
