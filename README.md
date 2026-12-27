@@ -18,6 +18,7 @@ This repository stores the public `feeds.json` manifest used by our science news
 Before opening a pull request, confirm that your publication meets these criteria:
 
 - **HTTPS only:** Both `website_url` and `feed_url` must use `https://`.
+- **Logo (optional):** Provide a direct `https://` link to a square `1:1` icon (`256×256 px` recommended, `JPG`, `PNG`, `WebP`, or `AVIF`, under 50 KB) hosted on your own domain.
 - **Valid feed format:** Supports RSS 2.0 (`rss2`) or Atom (`atom`).
 - **Original science reporting:** Feeds should focus on science, health, medicine, or technology news.
 - **No personal emails:** Do **not** include personal email addresses in `feeds.json`. Use your GitHub username in `submitted_by` instead. Private contact details, if needed for verification, are handled outside this repository.
@@ -32,6 +33,7 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
   "id": "example-observatory",
   "name": "Example Observatory Dispatch",
   "website_url": "https://observatory.example.org/",
+  "logo_url": "https://observatory.example.org/logo.png",
   "feed_url": "https://observatory.example.org/rss.xml",
   "feed_type": "atom",
   "status": "active",
@@ -64,6 +66,7 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
 | `id` | Unique lowercase slug for the publication. |
 | `name` | Public display name shown in the app. |
 | `website_url` | Homepage URL of the publication (`https://`). |
+| `logo_url` | Optional direct `https://` URL to a square (`256×256 px`) publisher icon in `JPG`, `PNG`, `WebP`, or `AVIF` format. |
 | `feed_url` | Direct URL to the RSS 2.0 or Atom XML feed (`https://`). |
 | `feed_type` | Either `rss2` or `atom`. |
 | `status` | `active`, `paused`, or `deprecated`. |
