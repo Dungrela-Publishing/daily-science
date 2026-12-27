@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-27T00:00:00Z",
+  "publisher_registry": "Dungrela Publishing",
+  "feeds": [
+    {
+      "id": "bioscience",
+      "name": "BioScience",
+      "website_url": "https://www.bioscience.com.pk/",
+      "feed_url": "https://feeds.feedburner.com/bioscience/rss",
+      "feed_type": "rss2",
+      "status": "active",
+      "categories": [
+        "Astronomy",
+        "Biology",
+        "Health",
+        "Medicine",
+        "Space Science"
+      ],
+      "language": "en",
+      "country": "PK",
+      "submission": {
+        "submitted_by": "dungrela-publishing",
+        "approved_at": "2026-04-01T00:00:00Z",
+        "pr_number": 1
+      },
+      "ingestion": {
+        "poll_interval_minutes": 30,
+        "max_items_per_fetch": 25,
+        "allow_full_text_scrape": false,
+        "require_canonical_link": true
+      }
+    },
+    {
+      "id": "example-observatory",
+      "name": "Example Observatory Dispatch",
+      "website_url": "https://observatory.example.org/",
+      "feed_url": "https://observatory.example.org/rss.xml",
+      "feed_type": "atom",
+      "status": "active",
+      "categories": [
+        "Astronomy",
+        "Physics",
+        "Space Science"
+      ],
+      "language": "en",
+      "country": "US",
+      "submission": {
+        "submitted_by": "obs-editorial",
+        "approved_at": "2026-12-15T00:00:00Z",
+        "pr_number": 14
+      },
+      "ingestion": {
+        "poll_interval_minutes": 60,
+        "max_items_per_fetch": 15,
+        "allow_full_text_scrape": false,
+        "require_canonical_link": true
+      }
+    }
+  ]
+}
