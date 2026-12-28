@@ -1,6 +1,13 @@
 """Moves merged files from requests/ into feeds.json."""
 import glob, json, os
 from datetime import datetime, timezone
+from urllib.parse import urlparse
+
+
+def key(url):
+    """Same feed despite www, a trailing slash or capitals in the domain."""
+    u = urlparse(url.strip())
+    return (u.hostname or "").removeprefix("www.") + u.path.rstrip("/") + (f"?{u.query}" if u.query else "")
 
 
 def apply(registry, request, now):
@@ -13,7 +20,7 @@ def apply(registry, request, now):
     entry = request["entry"]
     entry["submission"]["approved_at"] = now
     for i, f in enumerate(feeds):
-        if f["feed_url"] == entry["feed_url"]:  # listed before: update it and keep its id
+        if key(f["feed_url"]) == key(entry["feed_url"]):  # listed before: update it and keep its id
             entry["id"] = f["id"]
             feeds[i] = entry
             return
