@@ -2,7 +2,7 @@
 
 Private data (name, email, details) goes to Telegram only, never to the public repository.
 """
-import hashlib, html, json, os, re, subprocess, sys, urllib.request
+import hashlib, html, json, os, re, subprocess, sys, time, urllib.request
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
 
@@ -59,26 +59,38 @@ def host_of(url):
     return (urlparse(url).hostname or "").removeprefix("www.")
 
 
-def page(url, host):
-    """Text of an https page, empty if it fails or redirects to another domain."""
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "DailyScience/1.0"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            if urlparse(r.geturl()).scheme != "https" or host_of(r.geturl()) != host:
+def page(url, host, problems):
+    """Text of an https page. Tries three times and records why it failed."""
+    reason = ""
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "DailyScience/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                if urlparse(r.geturl()).scheme != "https" or host_of(r.geturl()) != host:
+                    problems.append(f"{url} redirected to {r.geturl()}")
+                    return ""
+                return r.read(524288).decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
                 return ""
-            return r.read(524288).decode("utf-8", "replace")
-    except Exception:
-        return ""
+            reason = f"HTTP {e.code}"
+        except Exception as e:
+            reason = type(e).__name__
+        time.sleep(5 * (attempt + 1))
+    problems.append(f"{url} failed: {reason}")
+    return ""
 
 
 def ownership(uid, website, feed):
     """Returns (verified, note). The app's own result is never trusted."""
     host, root, token = host_of(website), f"https://{urlparse(website).hostname}", code(uid)
-    home = page(f"{root}/", host)
-    owns = token in page(f"{root}/.well-known/daily-science.txt", host).split() or any(
+    problems = []
+    home = page(f"{root}/", host, problems)
+    owns = token in page(f"{root}/.well-known/daily-science.txt", host, problems).split() or any(
         "daily-science" in tag and token in tag for tag in re.findall(r"<meta\b[^>]*>", home, re.I))
     if not owns:
-        return False, f"NOT VERIFIED (code {token} not found on {host})"
+        why = "; ".join(problems) or f"homepage loaded, {len(home)} characters"
+        return False, f"NOT VERIFIED (code {token} not found on {host}; {why})"
     if feed and not (host_of(feed) == host or host_of(feed).endswith("." + host)):
         links = {urljoin(root, html.unescape(x)).rstrip("/") for x in re.findall(r"""href=["']([^"']+)""", home)}
         if feed.rstrip("/") not in links:
