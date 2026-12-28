@@ -9,6 +9,8 @@ from urllib.parse import urljoin, urlparse
 import firebase_admin
 from firebase_admin import auth, credentials, firestore
 
+from apply_requests import key
+
 CATEGORIES = ["Astronomy", "Biology", "Biotechnology", "Chemistry", "Earth Science", "Ecology",
               "Environmental Science", "General Science", "Genetics", "Health", "Marine Science",
               "Mathematics", "Medicine", "Physics", "Psychology", "Space Science", "Technology",
@@ -116,10 +118,14 @@ def build(d, feeds, now):
         raise ValueError("bad language or country")
     if type(poll) is not int or not 15 <= poll <= 180 or type(most) is not int or not 1 <= most <= 1000:
         raise ValueError("number out of range")
-    if any(f["feed_url"] == feed and f.get("status") == "active" for f in feeds):
+    listed = next((f for f in feeds if key(f["feed_url"]) == key(feed)), None)
+    update = bool(listed) and listed.get("status") == "active"
+    if update and (listed["id"] == "bioscience" or host_of(listed["website_url"]) != host_of(website)):
         raise ValueError("this feed is already listed")
     feed_type, feed_note = check_feed(feed)
     notes = [f"Feed check: {feed_note}"]
+    if listed and host_of(listed["website_url"]) != host_of(website):
+        notes.append(f"Warning: previously listed under {listed['website_url']}")
     if logo:
         try:
             ok = fetch_start(logo)[1].startswith("image/")
@@ -134,7 +140,26 @@ def build(d, feeds, now):
         "ingestion": {"poll_interval_minutes": poll, "max_items_per_fetch": most,
                       "allow_full_text_scrape": d.get("full") is True, "require_canonical_link": d.get("canonical") is not False},
     }
-    return {"action": "add", "entry": entry}, f"Add feed: {name}", notes
+    return {"action": "add", "entry": entry}, f"{'Update' if update else 'Add'} feed: {name}", notes
+
+
+def check_pending(request, branches, owner, verified):
+    """Refuses a second request while one for the same feed waits for review."""
+    for b in branches:
+        try:
+            other = json.loads(run("git", "show", f"origin/{b}:requests/{b.removeprefix('request/')}.json"))
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        same_owner = b.startswith(f"request/{owner}-")
+        if request["action"] == "add" and other["action"] == "add":
+            proven = other["entry"]["submission"].get("ownership_verified")
+            same = key(other["entry"]["feed_url"]) == key(request["entry"]["feed_url"])
+            # an unverified request from someone else must not block the real owner
+            duplicate = same and (same_owner or proven or not verified)
+        else:
+            duplicate = same_owner and other == request
+        if duplicate:
+            raise ValueError("a request for this feed is already waiting for review")
 
 
 def open_pr(branch, path, request, title, notes):
@@ -219,6 +244,11 @@ def handle(doc):
             request["entry"]["submission"]["ownership_verified"] = verified
         if not verified:
             title = f"[UNVERIFIED] {title}"
+        if "Update feed: " in title and not verified:
+            raise ValueError("this feed is listed; only a verified owner can update it")
+        pending = [p["headRefName"] for p in open_prs
+                   if p["headRefName"].startswith("request/") and p["headRefName"] != branch]
+        check_pending(request, pending, owner, verified)
     except ValueError as e:
         telegram(f"Feed request not accepted: {e}\n\n{who}\nFeed: {d.get('feed') or d.get('feed_id', '')}")
     else:
