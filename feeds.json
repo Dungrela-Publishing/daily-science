@@ -31,33 +31,6 @@
         "allow_full_text_scrape": false,
         "require_canonical_link": true
       }
-    },
-    {
-      "id": "example-observatory",
-      "name": "Example Observatory Dispatch",
-      "website_url": "https://observatory.example.org/",
-      "logo_url": "https://observatory.example.org/logo.png",
-      "feed_url": "https://feeds.feedburner.com/observatory-dispatch/rss",
-      "feed_type": "rss2",
-      "status": "active",
-      "categories": [
-        "Astronomy",
-        "Physics",
-        "Space Science"
-      ],
-      "language": "en",
-      "country": "US",
-      "submission": {
-        "submitted_by": "obs-editorial",
-        "approved_at": "2026-12-15T00:00:00Z",
-        "pr_number": 14
-      },
-      "ingestion": {
-        "poll_interval_minutes": 60,
-        "max_items_per_fetch": 15,
-        "allow_full_text_scrape": false,
-        "require_canonical_link": true
-      }
     }
   ]
 }
