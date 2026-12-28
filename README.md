@@ -1,12 +1,20 @@
 # Daily Science News App RSS Feed Registry
 
-This repository stores the public `feeds.json` manifest used by our science news app to discover and display articles from approved publishers. Maintaining this list on GitHub keeps the approval process transparent and gives every publisher a verifiable pull request history.
+This repository stores the public `feeds.json` manifest used by our [Daily Science news app](https://play.google.com/store/apps/details?id=com.daily.science) to discover and display articles from approved publishers. Maintaining this list on GitHub keeps the approval process transparent and gives every publisher a verifiable pull request history.
+
+## Get the App
+
+**[Download Daily Science on Google Play](https://play.google.com/store/apps/details?id=com.daily.science)**
+
+Publishers can also submit or remove a feed from inside the app, after logging in and verifying website ownership.
 
 ## How It Works
 
 1. Publishers submit their RSS or Atom feed by opening a pull request that edits `feeds.json`.
 2. Maintainers review the feed for scientific credibility, technical validity, and HTTPS compliance.
 3. Once merged, the app fetches the updated `feeds.json` file and begins displaying excerpts with canonical links back to the originating website.
+
+Requests sent from the app arrive as pull requests that add a file in `requests/`. Merging one updates `feeds.json` automatically.
 
 ## File Structure
 
@@ -59,6 +67,10 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
 ```
 > **Note:** Leave `approved_at` as the submission date and `pr_number` as `0`. Maintainers will update those values when merging your pull request.
  
+## Website Ownership (app submissions)
+
+The app shows each account a code. Put it in `https://your-site/.well-known/daily-science.txt`, or add `<meta name="daily-science" content="YOUR-CODE">` to your homepage `<head>`. The feed must be on the same domain or be linked from the homepage. Requests that fail this check are marked `[UNVERIFIED]`.
+
 ## Field Reference
 
 | Field | Description |
@@ -77,7 +89,7 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
 | `ingestion.poll_interval_minutes` | Suggested polling frequency in minutes. |
 | `ingestion.max_items_per_fetch` | Maximum articles pulled per sync cycle. |
 | `ingestion.allow_full_text_scrape` | Set to `false` to display feed excerpts only. |
-| `ingestion.require_canonical_link` | Set to `true` to link readers back to the original article. |
+| `ingestion.require_canonical_link` | `true` adds a link to the original article under the full text. Excerpts always link back. |
 
 ## Approved Categories
 
