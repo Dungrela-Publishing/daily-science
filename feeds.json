@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-27T00:00:00Z",
+  "updated_at": "2026-12-28T19:51:28Z",
   "publisher_registry": "Dungrela Publishing",
   "feeds": [
     {
@@ -30,6 +30,34 @@
         "max_items_per_fetch": 25,
         "allow_full_text_scrape": false,
         "require_canonical_link": true
+      }
+    },
+    {
+      "id": "insight-gadgets",
+      "name": "Insight Gadgets",
+      "website_url": "https://gadgets-insight.blogspot.com",
+      "logo_url": "https://gadgets-insight.blogspot.com/logo.png",
+      "feed_url": "https://gadgets-insight.blogspot.com/feeds/posts/default",
+      "feed_type": "atom",
+      "status": "active",
+      "categories": [
+        "Astronomy",
+        "Biotechnology",
+        "General Science"
+      ],
+      "language": "en",
+      "country": "PK",
+      "submission": {
+        "submitted_by": "daily-science-app",
+        "approved_at": "2026-12-28T19:51:28Z",
+        "pr_number": 1,
+        "ownership_verified": true
+      },
+      "ingestion": {
+        "poll_interval_minutes": 15,
+        "max_items_per_fetch": 100,
+        "allow_full_text_scrape": false,
+        "require_canonical_link": false
       }
     }
   ]
