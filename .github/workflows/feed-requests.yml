@@ -4,17 +4,24 @@ on:
     - cron: '*/15 * * * *'
   workflow_dispatch:
 concurrency: feed-requests
+permissions:
+  contents: write
+  pull-requests: write
 jobs:
   send:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install google-cloud-firestore
+      - run: pip install firebase-admin
       - run: python .github/scripts/feed_requests.py
         env:
+          GH_TOKEN: ${{ github.token }}
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
