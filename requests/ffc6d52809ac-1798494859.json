@@ -1,0 +1,30 @@
+{
+  "action": "add",
+  "entry": {
+    "id": "pathlabstudy",
+    "name": "PathLabStudy",
+    "website_url": "https://pathlabstudy.blogspot.com",
+    "logo_url": "",
+    "feed_url": "https://pathlabstudy.blogspot.com/feeds/posts/default",
+    "feed_type": "atom",
+    "status": "active",
+    "categories": [
+      "Health",
+      "Medicine"
+    ],
+    "language": "en",
+    "country": "PK",
+    "submission": {
+      "submitted_by": "daily-science-app",
+      "approved_at": "2026-12-28T21:55:06Z",
+      "pr_number": 0,
+      "ownership_verified": true
+    },
+    "ingestion": {
+      "poll_interval_minutes": 20,
+      "max_items_per_fetch": 100,
+      "allow_full_text_scrape": true,
+      "require_canonical_link": false
+    }
+  }
+}
