@@ -71,6 +71,8 @@ Add your publication to the `feeds` array in `feeds.json` following this structu
 
 The app shows each account a code. Put it in `https://your-site/.well-known/daily-science.txt`, or add `<meta name="daily-science" content="YOUR-CODE">` to your homepage `<head>`. The feed must be on the same domain or be linked from the homepage. Requests that fail this check are marked `[UNVERIFIED]`.
 
+A feed can be listed only once (`www`, a trailing slash and capitals in the domain are ignored). To update a listed feed from the app, verify the same website and send it again with the new details.
+
 ## Field Reference
 
 | Field | Description |
