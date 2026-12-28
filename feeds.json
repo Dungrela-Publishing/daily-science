@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-28T21:56:44Z",
+  "updated_at": "2026-12-28T22:26:15Z",
   "publisher_registry": "Dungrela Publishing",
   "feeds": [
     {
@@ -62,7 +62,7 @@
     },
     {
       "id": "pathlabstudy",
-      "name": "PathLabStudy",
+      "name": "The Pathology Guide",
       "website_url": "https://pathlabstudy.blogspot.com",
       "logo_url": "",
       "feed_url": "https://pathlabstudy.blogspot.com/feeds/posts/default",
@@ -76,13 +76,13 @@
       "country": "PK",
       "submission": {
         "submitted_by": "daily-science-app",
-        "approved_at": "2026-12-28T21:56:44Z",
-        "pr_number": 5,
+        "approved_at": "2026-12-28T22:26:15Z",
+        "pr_number": 6,
         "ownership_verified": true
       },
       "ingestion": {
-        "poll_interval_minutes": 20,
-        "max_items_per_fetch": 100,
+        "poll_interval_minutes": 25,
+        "max_items_per_fetch": 30,
         "allow_full_text_scrape": true,
         "require_canonical_link": false
       }
