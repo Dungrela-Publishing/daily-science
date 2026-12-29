@@ -1,0 +1,31 @@
+{
+  "action": "add",
+  "entry": {
+    "id": "the-medical-library",
+    "name": "The Medical Library",
+    "website_url": "https://pathlabstudy-books.blogspot.com",
+    "logo_url": "",
+    "feed_url": "https://pathlab.com/feeds",
+    "feed_type": "rss2",
+    "status": "active",
+    "categories": [
+      "Biology",
+      "Health",
+      "Medicine"
+    ],
+    "language": "en",
+    "country": "PK",
+    "submission": {
+      "submitted_by": "daily-science-app",
+      "approved_at": "2026-12-28T21:26:53Z",
+      "pr_number": 3,
+      "ownership_verified": false
+    },
+    "ingestion": {
+      "poll_interval_minutes": 15,
+      "max_items_per_fetch": 100,
+      "allow_full_text_scrape": false,
+      "require_canonical_link": false
+    }
+  }
+}
