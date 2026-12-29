@@ -86,6 +86,32 @@
         "allow_full_text_scrape": true,
         "require_canonical_link": false
       }
+    },
+    {
+      "id": "health-vietnam",
+      "name": "Health Vietnam",
+      "website_url": "https://healthvietnam.com/",
+      "logo_url": "",
+      "feed_url": "https://healthvietnam.com/feed.xml",
+      "feed_type": "atom",
+      "status": "active",
+      "categories": [
+        "Health",
+        "Medicine"
+      ],
+      "language": "vi",
+      "country": "VN",
+      "submission": {
+        "submitted_by": "pluginmd",
+        "approved_at": "2026-12-29T00:00:00Z",
+        "pr_number": 0
+      },
+      "ingestion": {
+        "poll_interval_minutes": 60,
+        "max_items_per_fetch": 20,
+        "allow_full_text_scrape": false,
+        "require_canonical_link": true
+      }
     }
   ]
 }
