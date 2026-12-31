@@ -1,8 +1,15 @@
 {
   "message": "Welcome to Daily Science! New publishers are joining soon.",
   "ads": true,
-  "digest":true,
-  "digest_hours":6,
-  "digest_min":5,
-  "min_version":0
+  "test_ads": false,
+  "banner": "meta",
+  "feed": "meta",
+  "feed_every": 6,
+  "interstitial": "meta",
+  "interstitial_every": 5,
+  "appopen": "admob",
+  "digest": true,
+  "digest_hours": 6,
+  "digest_min": 5,
+  "min_version": 0
 }
