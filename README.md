@@ -1,10 +1,10 @@
 # Daily Science News App RSS Feed Registry
 
-This repository stores the public `feeds.json` manifest used by our [Daily Science news app](https://play.google.com/store/apps/details?id=com.daily.science) to discover and display articles from approved publishers. Maintaining this list on GitHub keeps the approval process transparent and gives every publisher a verifiable pull request history.
+This repository stores the public `feeds.json` manifest used by our [Daily Science news app](https://play.google.com/store/apps/details?id=com.dailyscience) to discover and display articles from approved publishers. Maintaining this list on GitHub keeps the approval process transparent and gives every publisher a verifiable pull request history.
 
 ## Get the App
 
-**[Download Daily Science on Google Play](https://play.google.com/store/apps/details?id=com.daily.science)**
+**[Download Daily Science on Google Play](https://play.google.com/store/apps/details?id=com.dailyscience)**
 
 Publishers can also submit or remove a feed from inside the app, after logging in and verifying website ownership.
 
